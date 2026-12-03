@@ -33,9 +33,10 @@ asset_explore(dat, outcome = "game_day_cmj", exposure = "training_load",
 
 
 ## -----------------------------------------------------------------------------
-dat$team_id    <- factor(dat$team_id)                # team as a grouping factor
-dat$load_100   <- dat$training_load / 100            # training load per 100 AU
-dat$capacity_c <- (dat$baseline_capacity - 100) / 10 # strength per 10 kg, centred at 100 kg
+dat$team_id    <- factor(dat$team_id)     # team as a grouping factor
+dat$load_100   <- dat$training_load / 100 # training load per 100 AU
+# baseline strength per 10 kg, centred at 100 kg
+dat$capacity_c <- (dat$baseline_capacity - 100) / 10
 
 
 ## -----------------------------------------------------------------------------
@@ -45,7 +46,13 @@ dag <- dagify(
   Strength ~ Team,
   Metabolic ~ Load,
   Starting ~ Load + Performance,
-  exposure = "Load", outcome = "Performance"
+  exposure = "Load", outcome = "Performance",
+  coords = list(
+    x = c(Strength = 0.3, Load = 0.5, Metabolic = 1, Performance = 1.5,
+          Starting = 1, Team = 0.9),
+    y = c(Strength = 1.3, Load = 1, Metabolic = 0.6, Performance = 1,
+          Starting = 0.2, Team = 1.5)
+  )
 )
 asset_plot_dag(dag, roles = c(Team = "Random effect"),
                labels = c(Metabolic = "Metabolic\nresponse"))

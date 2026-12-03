@@ -172,7 +172,10 @@ print.asset_adjustment <- function(x, ...) {
   }
   if (length(x$avoid) > 0) {
     cat("  Do NOT adjust for:\n")
-    for (v in names(x$avoid)) cat(sprintf("    %-12s %s\n", v, x$avoid[[v]]))
+    for (v in names(x$avoid)) {
+      cat(strwrap(paste0(v, ", ", x$avoid[[v]]), width = 72, indent = 4, exdent = 6),
+          sep = "\n")
+    }
   }
   invisible(x)
 }

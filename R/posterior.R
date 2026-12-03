@@ -114,7 +114,7 @@ print.asset_rope <- function(x, ...) {
   cat(sprintf("%g%% HDI: %.2f to %.2f %s\n", attr(x, "ci") * 100, h[1], h[2],
               attr(x, "unit")))
   for (i in seq_len(nrow(x))) {
-    cat(sprintf("  %-16s [%+.2f, %+.2f]  %5.1f%% of posterior inside  ->  %s\n",
+    cat(sprintf("  %-14s [%+.2f, %+.2f]  %5.1f%% inside  ->  %s\n",
                 x$label[i], x$rope_lo[i], x$rope_hi[i], x$pct_in_rope[i] * 100,
                 x$verdict[i]))
   }
