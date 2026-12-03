@@ -48,18 +48,20 @@ fit_or_load <- function(name, formula, data, prior, refit = FALSE, ...) {
 #'
 #' Checklist Step 6 (Set and check the priors). Takes a model fitted with
 #' `sample_prior = "only"` (the priors alone, no data), plots the outcome
-#' values the priors predict against the observed data, and reports the share
-#' of predictions that fall outside a range you consider plausible for the
-#' outcome. A share near 0% means the priors are sensible; a large share means
-#' they allow impossible values and should be revisited with a justification.
+#' values the priors predict against the observed data, and compares the
+#' predictions with the range you consider plausible for the outcome.
+#' Weakly informative priors keep most predictions inside that range while
+#' allowing some beyond it; predictions far outside it indicate priors that
+#' should be revised, with a justification.
 #'
 #' @param prior_fit A `brmsfit` fitted with `sample_prior = "only"`.
 #' @param plausible Numeric vector of length 2: the lowest and highest values
 #'   of the outcome you consider plausible, in the outcome's units.
 #' @param ndraws Number of prior draws to plot.
 #' @param seed Random seed for the draws.
-#' @return Invisibly, a list with the plot (`$plot`) and the percentage of
-#'   prior-predicted values outside the plausible range (`$pct_outside`).
+#' @return Invisibly, a list with the plot (`$plot`), the middle 95% of the
+#'   prior-predicted values (`$middle_95`) and the percentage outside the
+#'   plausible range (`$pct_outside`).
 #' @examples
 #' prior_fit <- readRDS(paste0(asset_fit("cmj_prior"), ".rds"))
 #' asset_prior_check(prior_fit, plausible = c(0, 80))
@@ -70,17 +72,15 @@ asset_prior_check <- function(prior_fit, plausible, ndraws = 100, seed = 2026) {
   p <- brms::pp_check(prior_fit, ndraws = ndraws) + theme_asset()
   draws <- brms::posterior_predict(prior_fit, ndraws = 200)
   pct <- mean(draws < plausible[1] | draws > plausible[2]) * 100
-  cat(sprintf(
-    "Prior-predicted values outside the plausible range %g to %g: %.1f%%\n",
-    plausible[1], plausible[2], pct
-  ))
-  cat(if (pct < 5) {
-    "  OK: the priors mostly predict plausible values.\n"
-  } else {
-    "  Check: the priors allow many implausible values; revisit them (with a justification).\n"
-  })
+  q <- stats::quantile(draws, c(0.025, 0.975), names = FALSE)
+  cat("Prior predictive check (outcome values simulated from the priors alone)\n")
+  cat(sprintf("  Plausible range:                %g to %g\n", plausible[1], plausible[2]))
+  cat(sprintf("  Middle 95%% of predictions:      %.1f to %.1f\n", q[1], q[2]))
+  cat(sprintf("  Predictions outside the range:  %.1f%%\n", pct))
+  cat("  Most predictions should fall inside the plausible range; predictions far\n",
+      "  outside it indicate priors to revise, with a justification.\n", sep = "")
   print(p)
-  invisible(list(plot = p, pct_outside = pct))
+  invisible(list(plot = p, middle_95 = q, pct_outside = pct))
 }
 
 #' Check that a Bayesian model has converged

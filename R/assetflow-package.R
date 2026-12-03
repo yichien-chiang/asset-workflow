@@ -11,23 +11,25 @@
 #' * [football_load] is the simulated dataset used throughout.
 #'
 #' @section Helpers, by checklist step:
+#' * Before Step 1, explore the data: [asset_explore()]
 #' * Step 2 Draw the DAG: [asset_plot_dag()], [asset_adjustment()]
 #' * Step 6 Set and check the priors: [asset_prior_check()]
 #' * Step 8 Fit the model: [asset_fit()], [asset_check_fit()]
 #' * Step 10 Summarise the posterior: [asset_summarise()]
 #' * Step 11 Decide with HDI + ROPE: [asset_rope()], [asset_plot_rope()]
 #'
-#' @section Demonstrations of common errors:
-#' [asset_demo_simpson()], [asset_demo_prior_lines()], [asset_demo_models()],
-#' [asset_demo_adjustment()], [asset_demo_collider()].
+#' @section Demonstrations accompanying the review:
+#' [asset_demo_adjustment()] (Section 2.5), [asset_demo_collider()] (Fig. 6),
+#' [asset_demo_simpson()] (Fig. 7) and [asset_demo_models()] (Table 2).
 #'
 #' @keywords internal
+#' @importFrom ggplot2 .data
 "_PACKAGE"
 
 # Column names used inside ggplot2 aes() calls, and the prior families that
 # brms::prior() reads unevaluated.
 utils::globalVariables(c(
-  "beta", "cmj", "draw", "exponential", "normal", "game_day_cmj", "label",
+  "beta", "exponential", "normal", "game_day_cmj", "label",
   "load_100", "name",
   "node_type", "perf_z", "status", "team_id", "vol_z", "x", "xend", "y", "yend"
 ))

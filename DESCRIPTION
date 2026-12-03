@@ -13,8 +13,8 @@ Description: A learning companion to the review "Rethinking Statistics in Sports
     analysis errors. Models are written and fitted with 'brms'; the package works
     around the fit and does not replace it.
 License: MIT + file LICENSE
-URL: https://github.com/andre-chiang-0305/asset-workflow
-BugReports: https://github.com/andre-chiang-0305/asset-workflow/issues
+URL: https://github.com/yichien-chiang/asset-workflow
+BugReports: https://github.com/yichien-chiang/asset-workflow/issues
 Depends:
     R (>= 4.1.0)
 Imports:

@@ -17,16 +17,18 @@ of the outcome you consider plausible, in the outcome's units.}
 \item{seed}{Random seed for the draws.}
 }
 \value{
-Invisibly, a list with the plot (\verb{$plot}) and the percentage of
-prior-predicted values outside the plausible range (\verb{$pct_outside}).
+Invisibly, a list with the plot (\verb{$plot}), the middle 95\% of the
+prior-predicted values (\verb{$middle_95}) and the percentage outside the
+plausible range (\verb{$pct_outside}).
 }
 \description{
 Checklist Step 6 (Set and check the priors). Takes a model fitted with
 \code{sample_prior = "only"} (the priors alone, no data), plots the outcome
-values the priors predict against the observed data, and reports the share
-of predictions that fall outside a range you consider plausible for the
-outcome. A share near 0\% means the priors are sensible; a large share means
-they allow impossible values and should be revisited with a justification.
+values the priors predict against the observed data, and compares the
+predictions with the range you consider plausible for the outcome.
+Weakly informative priors keep most predictions inside that range while
+allowing some beyond it; predictions far outside it indicate priors that
+should be revised, with a justification.
 }
 \examples{
 prior_fit <- readRDS(paste0(asset_fit("cmj_prior"), ".rds"))

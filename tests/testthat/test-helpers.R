@@ -35,7 +35,8 @@ test_that("asset_summarise reports the median and HDI", {
 
 test_that("demos that do not need fits run", {
   expect_s3_class(asset_demo_adjustment(), "data.frame")
-  expect_s3_class(asset_demo_prior_lines(), "ggplot")
+  expect_s3_class(asset_explore(football_load, "game_day_cmj", "training_load",
+                                cluster = "team_id"), "patchwork")
 })
 
 test_that("shipped fits are listed and found", {

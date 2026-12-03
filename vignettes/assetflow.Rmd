@@ -1,8 +1,8 @@
 ---
-title: "Getting started with assetflow: the 12-step checklist in R"
+title: "The ASSET workflow in R: a guide to the assetflow package"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Getting started with assetflow: the 12-step checklist in R}
+  %\VignetteIndexEntry{The ASSET workflow in R: a guide to the assetflow package}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -12,73 +12,96 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
                       fig.height = 4.5, dpi = 96)
 ```
 
-This guide shows how to use the `assetflow` package and its scripts alongside the
-review *Rethinking Statistics in Sports Medicine and Exercise Science: The ASSET
-Workflow and a Tutorial in R*. The package follows the review's 12-step
-checklist (Table 4). It is a learning companion: you write the model with
-`brms`, and `assetflow` helps with the steps around it. No prior experience with
-Bayesian software is assumed.
+This guide accompanies the review *Rethinking Statistics in Sports Medicine and
+Exercise Science: The ASSET Workflow and a Tutorial in R*. It explains how to
+install the `assetflow` package and how to reproduce every analysis in the
+review. The ASSET workflow has five stages: *assume* a scientific model, *state*
+the estimand, *specify* the statistical model, *estimate* the causal effect and
+*translate* it for practice (Figure 1). The review condenses these stages into a
+12-step checklist (Table 4), and the package follows that checklist: each step
+is a section of the analysis scripts, and the package's helper functions carry
+out the steps that require code. Models are written with `brms`; `assetflow`
+supports the steps around the model. No prior experience with Bayesian software
+is assumed.
 
-## 1. Install
+```{r, echo = FALSE, out.width = "85%", fig.align = "center", fig.cap = "Figure 1. The ASSET workflow (Fig. 4 of the review)."}
+knitr::include_graphics("asset-workflow.png")
+```
 
-Install R (version 4.1 or later) and, ideally, RStudio. Then, in the R console:
+The guide is organised as follows.
+
+| Section | Purpose | In the review |
+|---|---|---|
+| 1. Installation | Install the package and its dependencies | |
+| 2. The checklist in code | Map each checklist step to its code and helper | Table 4 |
+| 3. The workflow, step by step | Run the 12 steps for game-day CMJ, in order | Sections 2 to 5 |
+| 4. The second outcome | Repeat the workflow for perceived stress | Section 4.6 |
+| 5. Demonstrations | Reproduce the examples of common analysis errors | Figs. 6 and 7, Table 2 |
+| 6. Applying the workflow to new data | Adapt a script to another dataset | |
+| 7. Fitting the models | Requirements for refitting the shipped models | Section 4.1 |
+| 8. Versions and citation | Package versions and how to cite the package | |
+
+## 1. Installation
+
+Install R (version 4.1 or later) and, preferably, RStudio. Then run, in the R
+console:
 
 ```{r, eval = FALSE}
 install.packages("remotes")
-remotes::install_github("andre-chiang-0305/asset-workflow")
+remotes::install_github("yichien-chiang/asset-workflow")
 ```
 
-This also installs `brms` and the other packages `assetflow` uses. The models in
-the review are shipped already fitted, so everything below runs in seconds
-without a C++ toolchain. You need a working Stan installation only to fit
-models yourself (Section 6).
+This also installs `brms` and the other packages that `assetflow` uses. All
+models in the review are shipped already fitted, so every analysis below runs
+in seconds without a C++ toolchain; a Stan installation is required only to
+refit the models (Section 7).
 
-## 2. What is in the package
+## 2. The checklist in code
 
-| Checklist step (Table 4) | Review section | What you write | `assetflow` helper |
+The table lists each checklist step, the review section that explains it, the
+code the analyst writes and the `assetflow` helper that supports it. Steps
+without code (1, 3 and 7) are recorded as comments in the scripts.
+
+| Checklist step (Table 4) | Review section | Code the analyst writes | `assetflow` helper |
 |---|---|---|---|
-| 1 Define the analysis task | 2.1 | the question, exposure and outcome (as comments) | |
+| Before Step 1: explore the data | | | `asset_explore()` |
+| 1 Define the analysis task | 2.1 | the question, exposure and outcome (comments) | |
 | 2 Draw the DAG | 2.2, 2.4, 2.5 | `dagify()` | `asset_plot_dag()`, `asset_adjustment()` |
-| 3 State the estimand | 2.3 | the estimand (as a comment) | |
+| 3 State the estimand | 2.3 | the estimand (comment) | |
 | 4 Model the clustering | 3.1 | `(1 \| team_id)` in the formula | |
-| 5 Write the generative model | 3.2 | `bf()` formula | |
-| 6 Set and check the priors | 3.3 | `prior()`, a prior-only `brm()` | `asset_prior_check()` |
-| 7 Plan the sample size | 3.4 | (a simulation, for a new study) | |
+| 5 Write the generative model | 3.2 | a `bf()` formula | |
+| 6 Set and check the priors | 3.3 | `prior()`; a prior-only `brm()` | `asset_prior_check()` |
+| 7 Plan the sample size | 3.4 | a simulation, for a new study (comment) | |
 | 8 Fit the model | 4.1 | `brm()` | `asset_fit()`, `asset_check_fit()` |
-| 9 Check the model fit | 4.1 | `pp_check()` | |
-| 10 Summarise the posterior | 4.2 | | `asset_summarise()` |
+| 9 Check the model fit | Table 4 | `pp_check()` | |
+| 10 Summarise the posterior | 4.2, 4.3 | | `asset_summarise()`, `asset_demo_models()` |
 | 11 Decide with HDI + ROPE | 4.4, 4.5 | the ROPE limits | `asset_rope()`, `asset_plot_rope()` |
 | 12 Share the analysis | 5.2 | `sessionInfo()` | |
 
-The package also includes:
-
-- **`football_load`**, the simulated dataset used throughout the review
-  (`?football_load` describes every column);
-- **two annotated scripts** that run all 12 steps, one for game-day CMJ and one
-  for perceived stress (`asset_script("cmj")`, `asset_script("stress")`);
-- **demonstrations of common errors**, each one line:
-
-| Demo | Shows | In the review |
-|---|---|---|
-| `asset_demo_simpson()` | ignoring clustering reverses the effect | Fig. 7 |
-| `asset_demo_prior_lines()` | the regression lines the priors imply | Section 3.2 |
-| `asset_demo_models()` | how modelling decisions change the estimate | Table 2, Section 4.3 |
-| `asset_demo_adjustment()` | adjusting for a mediator or a collider | Section 2.5 |
-| `asset_demo_collider()` | selecting starters flips the sign | Fig. 6 |
-
-## 3. The fastest route: run a script
+The full analyses are in two annotated scripts, one for each outcome of the
+review. `asset_script()` copies a script into the working directory and opens
+it, to be run line by line (Ctrl + Enter in RStudio):
 
 ```{r, eval = FALSE}
 library(assetflow)
-asset_script("cmj") # copies asset_cmj_workflow.R into your folder and opens it
+asset_script("cmj")    # game-day countermovement jump (Sections 2 to 4)
+asset_script("stress") # game-day perceived stress (Section 4.6)
 ```
 
-Run the script line by line (Ctrl + Enter in RStudio) next to the paper. Each
-step starts with a banner naming the checklist step and the review section.
+## 3. The workflow, step by step
 
-## 4. The CMJ workflow, step by step
+This section runs the CMJ script in checklist order. Its research question is:
+*what is the causal effect of training load on game-day countermovement jump
+(CMJ) height?*
 
-The code below is a shortened version of the CMJ script.
+### Data
+
+The simulated dataset `football_load` contains one row per athlete for 364
+football players in 10 teams (`?football_load` defines each column). Before the
+first step, `asset_explore()` summarises the data and plots the outcome, the
+exposure and the team structure. These plots show the scale of each variable,
+which informs the priors (Step 6), and the differences between teams, which
+motivate the multilevel structure (Step 4).
 
 ```{r, message = FALSE}
 library(assetflow)
@@ -86,12 +109,31 @@ library(brms)
 library(ggdag)
 
 dat <- football_load
-dat$team_id <- factor(dat$team_id) # team is a grouping, not a number
-dat$load_100 <- dat$training_load / 100 # slope reads "cm per 100 AU"
-dat$capacity_c <- (dat$baseline_capacity - 100) / 10 # centred, per 10 kg
+head(dat)
 ```
 
-**Step 2. Draw the DAG.** Each line `A ~ B + C` reads "A is caused by B and C".
+```{r, fig.height = 6}
+asset_explore(dat, outcome = "game_day_cmj", exposure = "training_load",
+              cluster = "team_id")
+```
+
+The variables are then rescaled so that each coefficient has a practical unit.
+
+```{r}
+dat$team_id    <- factor(dat$team_id)                # team as a grouping factor
+dat$load_100   <- dat$training_load / 100            # training load per 100 AU
+dat$capacity_c <- (dat$baseline_capacity - 100) / 10 # strength per 10 kg, centred at 100 kg
+```
+
+### Assume (Steps 1 and 2)
+
+**Step 1** records the question, the type of task (causal inference), the
+exposure (training load, AU), the outcome (game-day CMJ height, cm) and the
+reason for a Bayesian approach. **Step 2** encodes the causal assumptions as a
+directed acyclic graph (DAG; Fig. 5 of the review). `asset_plot_dag()` colours
+each variable by its causal role, and `asset_adjustment()` returns the
+adjustment set, the variables that block every backdoor path from exposure to
+outcome, together with the variables that must not be adjusted for.
 
 ```{r}
 dag <- dagify(
@@ -102,15 +144,55 @@ dag <- dagify(
   Starting ~ Load + Performance,
   exposure = "Load", outcome = "Performance"
 )
-asset_plot_dag(dag, roles = c(Team = "Random effect"))
+asset_plot_dag(dag, roles = c(Team = "Random effect"),
+               labels = c(Metabolic = "Metabolic\nresponse"))
 asset_adjustment(dag)
 ```
 
-**Steps 4 to 6. Specify the model and check the priors.** The formula holds the
-exposure, the adjustment set from the DAG and a random intercept for team.
+The model therefore adjusts for strength, but not for the metabolic response (a
+mediator) or for starting status (a collider). Team enters the model as
+clustering.
+
+### State (Step 3)
+
+**Step 3** defines the estimand: the total causal effect of a 100 AU increase
+in training load on game-day CMJ height (cm) in football players, adjusted for
+baseline strength and accounting for team.
+
+### Specify (Steps 4 to 7)
+
+**Step 4** models the clustering: athletes are nested in 10 teams, so a random
+intercept for team, `(1 | team_id)`, accounts for the dependence among athletes
+of the same team. **Step 5** writes the generative model (Fig. 8 of the review)
+and its `brms` formula:
+
+$$
+\begin{aligned}
+Y_i &\sim \text{Normal}(\mu_i, \sigma)\\
+\mu_i &= \alpha_{\text{team}[i]} + \beta_X X_i + \beta_C C_i\\
+\alpha_j &\sim \text{Normal}(\bar{g}, \sigma_{\text{team}}), \quad j = 1, \ldots, 10
+\end{aligned}
+$$
+
+where *X* is training load (per 100 AU) and *C* is baseline strength (per
+10 kg).
 
 ```{r}
 cmj_formula <- bf(game_day_cmj ~ 1 + load_100 + capacity_c + (1 | team_id))
+```
+
+**Step 6** sets a prior on every parameter. The priors are weakly informative
+(Table 1 of the review): centred on plausible values and wide enough for the
+data to dominate. The intercept, the CMJ height at average load and strength, is
+centred on a typical CMJ of 35 cm, with 95% of its prior mass between 25 and
+45 cm. The coefficients are centred on zero, so the data determine their
+direction, with 95% of their prior mass between -10 and 10 cm per unit. The two
+standard deviations take positive-only Exponential(1) priors, as recommended for
+variance parameters in multilevel models (Section 3.3). A prior predictive check
+then simulates CMJ heights from the priors alone and compares them with a
+plausible range of 0 to 80 cm.
+
+```{r}
 cmj_priors <- c(
   prior(normal(35, 5), class = "Intercept"),
   prior(normal(0, 5), class = "b", coef = "load_100"),
@@ -122,13 +204,22 @@ cmj_prior <- brm(
   cmj_formula, data = dat, prior = cmj_priors, family = gaussian(),
   sample_prior = "only", chains = 2, iter = 1000, seed = 2026,
   backend = "rstan", refresh = 0,
-  file = asset_fit("cmj_prior") # loads the shipped fit; delete to refit
+  file = asset_fit("cmj_prior") # loads the shipped fit; delete this line to refit
 )
 asset_prior_check(cmj_prior, plausible = c(0, 80))
 ```
 
-**Step 8. Fit the model and check convergence.** With `file = asset_fit(...)`,
-`brm()` loads the shipped fit instead of sampling.
+**Step 7** plans the sample size of a new study by simulation, with the target
+precision set from the smallest worthwhile effect (Section 3.4). It does not
+apply to the example data, which already exist.
+
+### Estimate (Steps 8 to 10)
+
+**Step 8** fits the model. The argument `file = asset_fit("cmj_model")` makes
+`brm()` load the shipped fit instead of sampling. Convergence is checked before
+any estimate is interpreted: `asset_check_fit()` reports the largest R-hat, the
+smallest effective sample sizes and the number of divergent transitions against
+the thresholds of Vehtari et al. (2021).
 
 ```{r}
 cmj_model <- brm(
@@ -140,21 +231,41 @@ cmj_model <- brm(
 asset_check_fit(cmj_model)
 ```
 
-**Step 9. Check the model fit.**
+**Step 9** checks the model fit: in the posterior predictive check, datasets
+simulated from the fitted model (light lines) should resemble the observed data
+(dark line).
 
 ```{r}
 pp_check(cmj_model, ndraws = 100)
 ```
 
-**Step 10. Summarise the posterior.**
+**Step 10** summarises the posterior of the load effect with its median, its 89%
+highest density interval (HDI) and the probability of direction. The data were
+simulated with a true effect of about -1.85 cm per 100 AU.
 
 ```{r}
 asset_summarise(cmj_model, "load_100", unit = "cm per 100 AU")
 ```
 
-**Step 11. Decide with HDI + ROPE.** Three ROPE widths show that the verdict
-depends on this choice, which is why the ROPE should be justified from a
-field-specific smallest worthwhile effect (Table 3) and pre-registered.
+As a sensitivity analysis, `asset_demo_models()` estimates the same effect
+under four modelling decisions (Table 2 and Section 4.3 of the review): complete
+pooling, a random intercept for team, the random intercept plus the adjustment
+for strength (the model above) and the within-between (Mundlak) model.
+
+```{r}
+asset_demo_models()
+```
+
+### Translate (Steps 11 and 12)
+
+**Step 11** compares the HDI with a region of practical equivalence (ROPE), the
+interval from minus to plus the smallest worthwhile effect, within which effects
+are practically equivalent to no effect (Sections 4.4 and 4.5). The HDI lying
+entirely outside the ROPE rejects practical equivalence, lying entirely inside
+it accepts practical equivalence, and overlap leaves the verdict undecided.
+Three ROPE widths are compared here to show that the verdict depends on this
+choice (Fig. 10 of the review). In an applied analysis, a single width is set
+from a field-specific smallest worthwhile effect (Table 3) and pre-registered.
 
 ```{r, fig.width = 10, fig.height = 4}
 cmj_rope <- asset_rope(cmj_model, "load_100", rope = c(1, 2, 3),
@@ -163,42 +274,126 @@ cmj_rope
 asset_plot_rope(cmj_rope)
 ```
 
-**A demo: how modelling decisions change the estimate (Table 2).**
+**Step 12** shares the analysis: the script, data and fitted models are public
+in this package, and `sessionInfo()` records the software versions.
+
+## 4. The second outcome: perceived stress
+
+The stress script (`asset_script("stress")`) repeats the 12 steps for game-day
+perceived stress, a composite score on a 0 to 6 scale (Section 4.6). The causal
+assumptions, the adjustment set and the multilevel structure are unchanged.
+What changes is the outcome in the DAG, the outcome scale, and therefore the
+priors and the ROPE. The priors are narrower than those for CMJ because
+plausible effects and standard deviations are fractions of one scale unit.
 
 ```{r}
-asset_demo_models()
+stress_formula <- bf(arss_stress ~ 1 + load_100 + capacity_c + (1 | team_id))
+stress_priors <- c(
+  prior(normal(2.5, 1), class = "Intercept"),
+  prior(normal(0, 0.5), class = "b", coef = "load_100"),
+  prior(normal(0, 0.5), class = "b", coef = "capacity_c"),
+  prior(exponential(2), class = "sd"),
+  prior(exponential(2), class = "sigma")
+)
+stress_prior <- brm(
+  stress_formula, data = dat, prior = stress_priors, family = gaussian(),
+  sample_prior = "only", chains = 2, iter = 1000, seed = 2026,
+  backend = "rstan", refresh = 0, file = asset_fit("stress_prior")
+)
+asset_prior_check(stress_prior, plausible = c(0, 6))
 ```
 
-## 5. Using the workflow on your own data
+A Normal model of a bounded score places some predictions beyond 0 and 6; the
+check confirms that most predictions fall within the scale.
 
-Copy the script that is closest to your question (`asset_script("cmj")`) and
-edit it step by step:
+```{r, fig.width = 10, fig.height = 4}
+stress_model <- brm(
+  stress_formula, data = dat, prior = stress_priors, family = gaussian(),
+  chains = 4, cores = 4, iter = 2000, seed = 2026,
+  backend = "rstan", refresh = 0, file = asset_fit("stress_model")
+)
+asset_check_fit(stress_model)
+asset_summarise(stress_model, "load_100", unit = "stress units per 100 AU")
+stress_rope <- asset_rope(stress_model, "load_100", rope = c(0.1, 0.3, 0.5),
+                          unit = "stress units per 100 AU")
+asset_plot_rope(stress_rope)
+```
 
-1. Load your data instead of `football_load` (for example with
-   `read.csv("my_data.csv")`); a CSV version of the example data is at
-   `system.file("extdata", "football_load.csv", package = "assetflow")` if you
-   want to see the expected layout.
-2. Redraw the DAG for your question and read off your adjustment set with
+As for CMJ, the verdict changes with the ROPE width while the posterior is
+unchanged (Fig. 11 of the review).
+
+## 5. Demonstrations
+
+Four functions reproduce the review's examples of common analysis errors. They
+are not steps of the workflow; each isolates one error so that its consequence
+can be seen in the example data.
+
+| Function | Error demonstrated | Checklist step | In the review |
+|---|---|---|---|
+| `asset_demo_adjustment()` | adjusting for a mediator or a collider | 2 | Section 2.5 |
+| `asset_demo_collider()` | analysing starters only (selection on a collider) | 2 | Fig. 6 |
+| `asset_demo_simpson()` | ignoring the clustering (Simpson's paradox) | 4 | Fig. 7 |
+| `asset_demo_models()` | omitting the adjustment set or the clustering | 10 | Table 2 (Section 3 above) |
+
+`asset_demo_adjustment()` estimates the load effect with linear models under
+four adjustment choices. Only the adjustment indicated by the DAG (strength and
+team) recovers the simulated effect; adjusting for the mediator removes the
+mediated part of the total effect, and restricting the analysis to starters
+introduces selection bias.
+
+```{r}
+asset_demo_adjustment()
+```
+
+`asset_demo_collider()` shows the selection bias within one team: starting
+status depends on both training load and performance, so the slope among
+starters differs from, and here reverses, the slope among all athletes.
+
+```{r}
+asset_demo_collider()
+```
+
+`asset_demo_simpson()` shows Simpson's paradox: pooling all athletes gives a
+positive slope, whereas the slope within every team is negative, because teams
+with stronger athletes both train at higher loads and jump higher.
+
+```{r, fig.width = 9, fig.height = 4}
+asset_demo_simpson()
+```
+
+## 6. Applying the workflow to new data
+
+Copy the script closest to the research question (`asset_script("cmj")`) and
+revise it step by step:
+
+1. Load the new data instead of `football_load`, for example with
+   `read.csv("my_data.csv")`, and explore them with `asset_explore()`. A CSV
+   version of the example data, showing the expected layout of one row per
+   observation, is at
+   `system.file("extdata", "football_load.csv", package = "assetflow")`.
+2. Draw the DAG for the new question and obtain the adjustment set with
    `asset_adjustment()`.
-3. Change the formula, the priors (in your outcome's units) and the plausible
-   range in `asset_prior_check()`.
-4. Delete the `file = asset_fit(...)` lines, so `brm()` fits your model.
-5. Set the ROPE from the smallest worthwhile effect for your outcome.
+3. Revise the formula, the priors (in the units of the new outcome) and the
+   plausible range in `asset_prior_check()`.
+4. Delete the `file = asset_fit(...)` lines, so that `brm()` fits the new model.
+5. Set the ROPE from the smallest worthwhile effect for the new outcome, and
+   pre-register it.
 
-All helpers work on any `brmsfit` model.
+All helpers accept any `brmsfit` model.
 
-## 6. Fitting models yourself
+## 7. Fitting the models
 
-Fitting needs Stan, which needs a C++ toolchain: on Windows install
-[Rtools](https://cran.r-project.org/bin/windows/Rtools/) for your R version; on
-macOS install the Xcode command line tools. The scripts use the `rstan`
-backend, which installs with `brms`. Optionally, `cmdstanr` samples faster: see
-<https://mc-stan.org/cmdstanr/>, then use `backend = "cmdstanr"`. If you
-cannot install a toolchain, the `rstanarm` package fits many common models
-from precompiled code, although with a different prior interface from `brms`.
+Refitting a model requires Stan and a C++ toolchain: on Windows,
+[Rtools](https://cran.r-project.org/bin/windows/Rtools/) for the installed R
+version; on macOS, the Xcode command line tools. The scripts use the `rstan`
+backend, which is installed with `brms`. The `cmdstanr` backend
+(<https://mc-stan.org/cmdstanr/>) samples faster and is selected with
+`backend = "cmdstanr"`. Where a toolchain cannot be installed, the `rstanarm`
+package fits many common models from precompiled code, with a different prior
+interface from `brms`.
 
-## 7. Versions and citation
+## 8. Versions and citation
 
 Changes after the review's publication are listed in the package's `NEWS.md`
-and on the GitHub releases page; each release is archived on Zenodo. To cite
-the package, run `citation("assetflow")`.
+and on the GitHub releases page, and each release is archived on Zenodo. To
+cite the package, run `citation("assetflow")`.

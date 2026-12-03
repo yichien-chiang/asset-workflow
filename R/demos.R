@@ -1,4 +1,4 @@
-# The same preparation as Step 0 of the workflow scripts.
+# The same variable preparation as in the workflow scripts.
 prepare_football <- function(data = assetflow::football_load) {
   data$team_id <- factor(data$team_id)
   data$load_100 <- data$training_load / 100 # slope reads as cm per 100 AU
@@ -45,48 +45,6 @@ asset_demo_simpson <- function(data = assetflow::football_load) {
     theme_asset() +
     ggplot2::theme(axis.text.y = ggplot2::element_blank())
   patchwork::wrap_plots(p_pooled, p_team, nrow = 1)
-}
-
-#' Demo: the generative model, simulated by hand from the priors
-#'
-#' Relates to checklist Steps 5 and 6. Before any data are used, each prior is
-#' a statement, and together they imply a set of regression lines. This draws
-#' those lines for the CMJ model (team intercept from a Normal(35, 5)
-#' population mean and an Exponential(1) between-team SD; load slope from
-#' Normal(0, 5)), so you can see whether the priors encode "modest and
-#' plausible" effects. The same model in `rethinking::ulam()` style is shown in
-#' the CMJ workflow script.
-#'
-#' @param n_lines Number of prior draws (lines).
-#' @param intercept Mean and SD of the Normal prior on the average CMJ (cm).
-#' @param slope_sd SD of the Normal(0, SD) prior on the load slope.
-#' @param seed Random seed.
-#' @param data The football data (used for the range of training load).
-#' @return A ggplot object.
-#' @examples
-#' asset_demo_prior_lines()
-#' @export
-asset_demo_prior_lines <- function(n_lines = 60, intercept = c(35, 5),
-                                   slope_sd = 5, seed = 2026,
-                                   data = assetflow::football_load) {
-  set.seed(seed)
-  dat <- prepare_football(data)
-  grid <- seq(min(dat$load_100), max(dat$load_100), length.out = 50)
-  lines <- do.call(rbind, lapply(seq_len(n_lines), function(i) {
-    gbar <- stats::rnorm(1, intercept[1], intercept[2]) # population mean CMJ
-    sigma_team <- stats::rexp(1, 1) # between-team SD
-    a_team <- stats::rnorm(1, gbar, sigma_team) # one team's intercept
-    b_load <- stats::rnorm(1, 0, slope_sd) # load slope
-    data.frame(draw = i, load_100 = grid, cmj = a_team + b_load * grid)
-  }))
-  ggplot2::ggplot(lines, ggplot2::aes(load_100, cmj, group = draw)) +
-    ggplot2::geom_line(alpha = 0.25, color = asset_cols$exposure) +
-    ggplot2::geom_hline(yintercept = c(0, 70), linetype = "dotted", color = asset_cols$other) +
-    ggplot2::coord_cartesian(ylim = c(-10, 80)) +
-    ggplot2::labs(x = "training load (100 AU)", y = "implied game-day CMJ (cm)",
-                  title = "Prior predictive: lines implied by the priors",
-                  subtitle = "Each line is one draw from the generative model (no data yet)") +
-    theme_asset()
 }
 
 #' Demo: how modelling decisions change the estimate

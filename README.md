@@ -3,56 +3,61 @@
 **The 12-step checklist of the ASSET workflow, in code.** `assetflow` accompanies
 the review *Rethinking Statistics in Sports Medicine and Exercise Science: The
 ASSET Workflow and a Tutorial in R* (Chiang, Creaby, Cole, Swinton, Sainani and
-Weakley; in preparation). ASSET stands for Assume, State, Specify, Estimate and
-Translate. Each helper in the package carries out one step of the review's
-checklist, so the steps can be run, not only read.
+Weakley; in preparation). It contains the review's simulated dataset, two
+annotated scripts that run the checklist from start to finish, and helper
+functions for the steps that require code.
 
-`assetflow` is a learning companion for sport scientists, not a replacement for
-`brms`: you write the model with `brms`, and `assetflow` helps with the steps
-around it (reading the DAG, checking priors and convergence, summarising the
-posterior, deciding with HDI + ROPE). No prior experience with Bayesian
-software is assumed.
+<p align="center">
+  <img src="man/figures/asset-workflow.png" alt="The ASSET workflow: Assume a scientific model, State the estimand, Specify the statistical model, Estimate the causal effect and Translate it for practice" width="720">
+</p>
 
-## Install
+The ASSET workflow has five stages: *assume* a scientific model, *state* the
+estimand, *specify* the statistical model, *estimate* the causal effect and
+*translate* it for practice. Models are written with `brms`; `assetflow`
+supports the steps around the model (reading the DAG, checking the priors and
+convergence, summarising the posterior and deciding with HDI + ROPE). No prior
+experience with Bayesian software is assumed.
+
+## Installation
 
 ```r
 install.packages("remotes")
-remotes::install_github("andre-chiang-0305/asset-workflow")
+remotes::install_github("yichien-chiang/asset-workflow")
 ```
 
-The models in the review are shipped already fitted, so everything runs in
+All models in the review are shipped already fitted, so every analysis runs in
 seconds without a C++ toolchain.
 
-## Start here
+## Getting started
 
 ```r
 library(assetflow)
 asset_script("cmj")   # copies the annotated 12-step script into your folder and opens it
-vignette("assetflow") # the getting-started guide
+vignette("assetflow") # the guide: installation, the 12 steps and the demonstrations
 ```
 
-| What | Where |
+| Content | Access |
 |---|---|
-| The 12 steps for game-day CMJ (the outcome worked in the review) | `asset_script("cmj")` |
-| The same 12 steps for perceived stress (Section 4.6) | `asset_script("stress")` |
+| The 12 steps for game-day CMJ (Sections 2 to 4 of the review) | `asset_script("cmj")` |
+| The 12 steps for perceived stress (Section 4.6) | `asset_script("stress")` |
 | The simulated dataset | `football_load` (`?football_load`) |
-| Helpers by checklist step | Step 2 `asset_plot_dag()`, `asset_adjustment()`; Step 6 `asset_prior_check()`; Step 8 `asset_fit()`, `asset_check_fit()`; Step 10 `asset_summarise()`; Step 11 `asset_rope()`, `asset_plot_rope()` |
-| One-line demos of common errors | `asset_demo_simpson()` (Fig. 7), `asset_demo_models()` (Table 2), `asset_demo_adjustment()`, `asset_demo_collider()` (Fig. 6), `asset_demo_prior_lines()` |
+| Helpers by checklist step | before Step 1 `asset_explore()`; Step 2 `asset_plot_dag()`, `asset_adjustment()`; Step 6 `asset_prior_check()`; Step 8 `asset_fit()`, `asset_check_fit()`; Step 10 `asset_summarise()`; Step 11 `asset_rope()`, `asset_plot_rope()` |
+| Demonstrations of common analysis errors | `asset_demo_adjustment()` (Section 2.5), `asset_demo_collider()` (Fig. 6), `asset_demo_simpson()` (Fig. 7), `asset_demo_models()` (Table 2) |
 
-## Fitting models yourself
+## Fitting the models
 
-Delete the `file = asset_fit(...)` line in a `brm()` call to fit the model
-instead of loading the shipped fit. This needs Stan and a C++ toolchain
+Deleting the `file = asset_fit(...)` line in a `brm()` call fits the model
+instead of loading the shipped fit. This requires Stan and a C++ toolchain
 ([Rtools](https://cran.r-project.org/bin/windows/Rtools/) on Windows, the Xcode
-command line tools on macOS). The scripts use the `rstan` backend, which
-installs with `brms`; [`cmdstanr`](https://mc-stan.org/cmdstanr/) is a faster,
-optional alternative. If a toolchain is not an option, `rstanarm` fits many
-common models from precompiled code, with a different prior interface.
+command line tools on macOS). The scripts use the `rstan` backend, which is
+installed with `brms`; [`cmdstanr`](https://mc-stan.org/cmdstanr/) is a faster,
+optional alternative. Where a toolchain cannot be installed, `rstanarm` fits
+many common models from precompiled code, with a different prior interface.
 
 ## Versions
 
-Changes are listed in [NEWS.md](NEWS.md) and on the releases page; each
-release is archived on Zenodo. Run `citation("assetflow")` to cite the package.
+Changes are listed in [NEWS.md](NEWS.md) and on the releases page; each release
+is archived on Zenodo. Run `citation("assetflow")` to cite the package.
 
 ## Licence
 
@@ -64,4 +69,4 @@ release is archived on Zenodo. Run `citation("assetflow")` to cite the package.
 
 Yi-Chien Chiang, School of Behavioural and Health Sciences, Australian Catholic
 University, Brisbane, Australia. Questions and problems: please open an
-[issue](https://github.com/andre-chiang-0305/asset-workflow/issues).
+[issue](https://github.com/yichien-chiang/asset-workflow/issues).

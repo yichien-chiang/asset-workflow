@@ -23,6 +23,7 @@ checklist (Table 4) is the index for everything in the package.
 \section{Helpers, by checklist step}{
 
 \itemize{
+\item Before Step 1, explore the data: \code{\link[=asset_explore]{asset_explore()}}
 \item Step 2 Draw the DAG: \code{\link[=asset_plot_dag]{asset_plot_dag()}}, \code{\link[=asset_adjustment]{asset_adjustment()}}
 \item Step 6 Set and check the priors: \code{\link[=asset_prior_check]{asset_prior_check()}}
 \item Step 8 Fit the model: \code{\link[=asset_fit]{asset_fit()}}, \code{\link[=asset_check_fit]{asset_check_fit()}}
@@ -31,17 +32,17 @@ checklist (Table 4) is the index for everything in the package.
 }
 }
 
-\section{Demonstrations of common errors}{
+\section{Demonstrations accompanying the review}{
 
-\code{\link[=asset_demo_simpson]{asset_demo_simpson()}}, \code{\link[=asset_demo_prior_lines]{asset_demo_prior_lines()}}, \code{\link[=asset_demo_models]{asset_demo_models()}},
-\code{\link[=asset_demo_adjustment]{asset_demo_adjustment()}}, \code{\link[=asset_demo_collider]{asset_demo_collider()}}.
+\code{\link[=asset_demo_adjustment]{asset_demo_adjustment()}} (Section 2.5), \code{\link[=asset_demo_collider]{asset_demo_collider()}} (Fig. 6),
+\code{\link[=asset_demo_simpson]{asset_demo_simpson()}} (Fig. 7) and \code{\link[=asset_demo_models]{asset_demo_models()}} (Table 2).
 }
 
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/andre-chiang-0305/asset-workflow}
-  \item Report bugs at \url{https://github.com/andre-chiang-0305/asset-workflow/issues}
+  \item \url{https://github.com/yichien-chiang/asset-workflow}
+  \item Report bugs at \url{https://github.com/yichien-chiang/asset-workflow/issues}
 }
 
 }
