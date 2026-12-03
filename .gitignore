@@ -5,9 +5,11 @@
 *.Rproj
 .Rapp.history
 
-# fitted models and generated output
+# fitted models and generated output (the shipped fits in inst/fits are kept)
 *.rds
+!inst/fits/*.rds
 Rplots.pdf
+asset_*_workflow_output/
 
 # OS and editor files
 .DS_Store

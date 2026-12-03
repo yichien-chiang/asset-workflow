@@ -1,0 +1,8 @@
+^data-raw$
+^LICENSE\.md$
+^LICENSE-data$
+^NEWS\.md$
+^README\.md$
+^\.github$
+^.*\.Rproj$
+^\.Rproj\.user$

@@ -1,0 +1,41 @@
+Package: assetflow
+Title: The ASSET Workflow for Bayesian Data Analysis in Sport Science
+Version: 0.1.0
+Authors@R:
+    person("Yi-Chien", "Chiang", , "yichien.chiang@myacu.edu.au", role = c("aut", "cre"))
+Description: A learning companion to the review "Rethinking Statistics in Sports
+    Medicine and Exercise Science: The ASSET Workflow and a Tutorial in R". The
+    package turns the review's 12-step checklist into runnable code: helpers that
+    read a directed acyclic graph in plain words, check priors, check convergence,
+    summarise a posterior and decide with the highest density interval and a region
+    of practical equivalence. It also ships a simulated football dataset, the fitted
+    models, two annotated workflow scripts and one-line demonstrations of common
+    analysis errors. Models are written and fitted with 'brms'; the package works
+    around the fit and does not replace it.
+License: MIT + file LICENSE
+URL: https://github.com/andre-chiang-0305/asset-workflow
+BugReports: https://github.com/andre-chiang-0305/asset-workflow/issues
+Depends:
+    R (>= 4.1.0)
+Imports:
+    bayestestR,
+    brms,
+    dagitty,
+    ggdag,
+    tidybayes,
+    ggplot2,
+    patchwork,
+    posterior,
+    stats,
+    tibble,
+    utils
+Suggests:
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Encoding: UTF-8
+LazyData: true
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
