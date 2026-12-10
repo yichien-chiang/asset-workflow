@@ -68,8 +68,8 @@ cmj_priors <- c(
   prior(normal(35, 5), class = "Intercept"),
   prior(normal(0, 5), class = "b", coef = "load_100"),
   prior(normal(0, 5), class = "b", coef = "capacity_c"),
-  prior(exponential(1), class = "sd"),
-  prior(exponential(1), class = "sigma")
+  prior(exponential(0.2), class = "sd"),
+  prior(exponential(0.2), class = "sigma")
 )
 cmj_prior <- brm(
   cmj_formula, data = dat, prior = cmj_priors, family = gaussian(),

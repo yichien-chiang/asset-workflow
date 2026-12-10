@@ -139,8 +139,8 @@ cmj_priors <- c(
   prior(normal(35, 5), class = "Intercept"),            # CMJ at average load and strength; 95% within 25 to 45 cm
   prior(normal(0, 5), class = "b", coef = "load_100"),   # 95% within -10 to 10 cm per 100 AU
   prior(normal(0, 5), class = "b", coef = "capacity_c"), # 95% within -10 to 10 cm per 10 kg
-  prior(exponential(1), class = "sd"),                   # between-team SD (cm), mean 1
-  prior(exponential(1), class = "sigma")                 # residual SD (cm), mean 1
+  prior(exponential(0.2), class = "sd"),                 # between-team SD (cm); mean 5, 95% below 15
+  prior(exponential(0.2), class = "sigma")               # residual SD (cm); mean 5, 95% below 15
 )
 
 # Prior predictive check: simulate CMJ heights from the priors alone (no data)

@@ -33,7 +33,7 @@ asset_demo_simpson <- function(data = assetflow::football_load) {
                          color = asset_cols$ink, linewidth = 1.2) +
     ggplot2::coord_cartesian(ylim = y_range) +
     ggplot2::labs(x = "training load (100 AU)", y = "game-day CMJ (cm)",
-                  title = "(A) Total-data pooling") +
+                  title = "(a) Total-data pooling") +
     theme_asset()
   p_team <- ggplot2::ggplot(dat, ggplot2::aes(load_100, game_day_cmj, color = team_id)) +
     ggplot2::geom_point(alpha = 0.55, size = 1.6, show.legend = FALSE) +
@@ -41,7 +41,7 @@ asset_demo_simpson <- function(data = assetflow::football_load) {
                          formula = y ~ x, se = FALSE, linewidth = 0.7,
                          show.legend = FALSE) +
     ggplot2::coord_cartesian(ylim = y_range) +
-    ggplot2::labs(x = "training load (100 AU)", y = NULL, title = "(B) Team pooling") +
+    ggplot2::labs(x = "training load (100 AU)", y = NULL, title = "(b) Team pooling") +
     theme_asset() +
     ggplot2::theme(axis.text.y = ggplot2::element_blank())
   patchwork::wrap_plots(p_pooled, p_team, nrow = 1)
@@ -72,8 +72,8 @@ asset_demo_models <- function(refit = FALSE, data = assetflow::football_load) {
   p_int <- brms::prior(normal(35, 5), class = "Intercept")
   p_load <- brms::prior(normal(0, 5), class = "b", coef = "load_100")
   p_cap <- brms::prior(normal(0, 5), class = "b", coef = "capacity_c")
-  p_sd <- brms::prior(exponential(1), class = "sd")
-  p_sigma <- brms::prior(exponential(1), class = "sigma")
+  p_sd <- brms::prior(exponential(0.2), class = "sd")
+  p_sigma <- brms::prior(exponential(0.2), class = "sigma")
   # Team means of load span about 1 unit (100 AU) while team CMJ means differ
   # by several cm, so the team-mean coefficient gets a wider prior.
   p_tm <- brms::prior(normal(0, 15), class = "b", coef = "team_mean_load")

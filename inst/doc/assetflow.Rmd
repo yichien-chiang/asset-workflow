@@ -194,8 +194,9 @@ data to dominate. The intercept, the CMJ height at average load and strength, is
 centred on a typical CMJ of 35 cm, with 95% of its prior mass between 25 and
 45 cm. The coefficients are centred on zero, so the data determine their
 direction, with 95% of their prior mass between -10 and 10 cm per unit. The two
-standard deviations take positive-only Exponential(1) priors, as recommended for
-variance parameters in multilevel models (Section 3.3). A prior predictive check
+standard deviations take positive-only Exponential(0.2) priors (mean 5 cm, 95%
+below 15 cm, about the spread of CMJ heights between athletes), as recommended
+for variance parameters in multilevel models (Section 3.3). A prior predictive check
 then simulates CMJ heights from the priors alone and compares them with a
 plausible range of 0 to 80 cm.
 
@@ -204,8 +205,8 @@ cmj_priors <- c(
   prior(normal(35, 5), class = "Intercept"),
   prior(normal(0, 5), class = "b", coef = "load_100"),
   prior(normal(0, 5), class = "b", coef = "capacity_c"),
-  prior(exponential(1), class = "sd"),
-  prior(exponential(1), class = "sigma")
+  prior(exponential(0.2), class = "sd"),
+  prior(exponential(0.2), class = "sigma")
 )
 cmj_prior <- brm(
   cmj_formula, data = dat, prior = cmj_priors, family = gaussian(),
