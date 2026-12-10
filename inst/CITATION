@@ -4,10 +4,11 @@ bibentry(
   author = person("Yi-Chien", "Chiang"),
   year = "2026",
   note = paste("R package version", meta$Version),
+  doi = "10.5281/zenodo.25059845",
   url = "https://github.com/yichien-chiang/asset-workflow",
   textVersion = paste0(
     "Chiang Y-C (2026). assetflow: The ASSET Workflow for Bayesian Data Analysis ",
     "in Sport Science. R package version ", meta$Version,
-    ". https://github.com/yichien-chiang/asset-workflow"
+    ". https://doi.org/10.5281/zenodo.25059845"
   )
 )

@@ -1,5 +1,7 @@
 # assetflow: the ASSET workflow in R
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25059845.svg)](https://doi.org/10.5281/zenodo.25059845)
+
 **The 12-step checklist of the ASSET workflow, in code.** `assetflow` accompanies
 the review *Rethinking Statistics in Sports Medicine and Exercise Science: The
 ASSET Workflow and a Tutorial in R* (Chiang, Creaby, Cole, Swinton, Sainani and
@@ -57,7 +59,9 @@ many common models from precompiled code, with a different prior interface.
 ## Versions
 
 Changes are listed in [NEWS.md](NEWS.md) and on the releases page; each release
-is archived on Zenodo. Run `citation("assetflow")` to cite the package.
+is archived on Zenodo ([doi:10.5281/zenodo.25059845](https://doi.org/10.5281/zenodo.25059845),
+which always resolves to the latest version). Run `citation("assetflow")` to cite
+the package.
 
 ## Licence
 
