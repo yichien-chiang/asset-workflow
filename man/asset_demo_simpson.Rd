@@ -14,9 +14,10 @@ A patchwork (ggplot) object with two panels; the pooled and
 within-team slopes are printed.
 }
 \description{
-Reproduces the review's Fig. 7. The same data give a positive load effect
-when team membership is ignored (complete pooling) and a negative effect
-within every team, because stronger teams both train more and jump higher.
+Reproduces the review's Simpson's paradox figure (Section 3.1). The same data give a positive load effect
+when team membership is ignored (complete pooling) and a negative overall
+effect within teams, because stronger teams both train more and jump higher.
+Fitted separately, eight of the ten team slopes are negative.
 Relates to checklist Step 4 (Model the clustering).
 }
 \examples{

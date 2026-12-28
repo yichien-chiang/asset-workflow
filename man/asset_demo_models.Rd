@@ -26,7 +26,8 @@ estimate the same effect of training load on game-day CMJ:
 \item random intercept + strength (also closes the backdoor path
 Load <- Strength -> Performance; the main model);
 \item random intercept + strength + team-mean load (the within-between, or
-Mundlak, decomposition, which also removes between-team confounding).
+Mundlak, decomposition, which separates within-team from between-team
+variation in load).
 }
 }
 \examples{

@@ -34,8 +34,9 @@ checklist (Table 4) is the index for everything in the package.
 
 \section{Demonstrations accompanying the review}{
 
-\code{\link[=asset_demo_adjustment]{asset_demo_adjustment()}} (Section 2.5), \code{\link[=asset_demo_collider]{asset_demo_collider()}} (Fig. 6),
-\code{\link[=asset_demo_simpson]{asset_demo_simpson()}} (Fig. 7) and \code{\link[=asset_demo_models]{asset_demo_models()}} (Table 2).
+\code{\link[=asset_demo_adjustment]{asset_demo_adjustment()}} (Section 2.5), \code{\link[=asset_demo_collider]{asset_demo_collider()}}
+(Section 2.5),
+\code{\link[=asset_demo_simpson]{asset_demo_simpson()}} (Section 3.1) and \code{\link[=asset_demo_models]{asset_demo_models()}} (Table 2).
 }
 
 \seealso{

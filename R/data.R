@@ -3,12 +3,15 @@
 #' A simulated cross-sectional dataset of 364 football players in 10 teams, used
 #' throughout the review to answer one question: *how does training load
 #' causally affect game-day neuromuscular performance and perceived stress?*
-#' Each row is one athlete. The data were simulated, so the true answer is
-#' known: the total effect of training load on game-day countermovement jump
-#' (CMJ) height is approximately -1.85 cm per 100 arbitrary units (AU).
+#' Each row is one athlete. The data were simulated so that load has a
+#' negative overall effect
+#' on game-day countermovement jump (CMJ) height. The simulated relationship is
+#' an inverted U rather than a straight line; the linear model adjusted for
+#' strength and team summarises it as an average slope of about -1.85 cm per
+#' 100 arbitrary units (AU).
 #'
 #' The variables play the roles drawn in the review's directed acyclic graph
-#' (DAG, Fig. 5): training load is the exposure, baseline capacity a
+#' (DAG, Section 2.2): training load is the exposure, baseline capacity a
 #' confounder (Strength), session lactate a mediator (Metabolic response),
 #' `starting` a collider and team a grouping (cluster) variable.
 #'

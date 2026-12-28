@@ -19,8 +19,9 @@
 #' * Step 11 Decide with HDI + ROPE: [asset_rope()], [asset_plot_rope()]
 #'
 #' @section Demonstrations accompanying the review:
-#' [asset_demo_adjustment()] (Section 2.5), [asset_demo_collider()] (Fig. 6),
-#' [asset_demo_simpson()] (Fig. 7) and [asset_demo_models()] (Table 2).
+#' [asset_demo_adjustment()] (Section 2.5), [asset_demo_collider()]
+#' (Section 2.5),
+#' [asset_demo_simpson()] (Section 3.1) and [asset_demo_models()] (Table 2).
 #'
 #' @keywords internal
 #' @importFrom ggplot2 .data

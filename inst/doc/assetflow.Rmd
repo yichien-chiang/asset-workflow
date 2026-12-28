@@ -14,7 +14,7 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
 
 This guide accompanies the review *Rethinking Statistics in Sports Medicine and
 Exercise Science: The ASSET Workflow and a Tutorial in R*. It explains how to
-install the `assetflow` package and how to reproduce every analysis in the
+install the `assetflow` package and how to reproduce the worked example in the
 review. The ASSET workflow has five stages: *assume* a scientific model, *state*
 the estimand, *specify* the statistical model, *estimate* the causal effect and
 *translate* it for practice (Figure 1). The review condenses these stages into a
@@ -24,7 +24,7 @@ out the steps that require code. Models are written with `brms`; `assetflow`
 supports the steps around the model. No prior experience with Bayesian software
 is assumed.
 
-```{r, echo = FALSE, out.width = "85%", fig.align = "center", fig.cap = "Figure 1. The ASSET workflow (Fig. 4 of the review)."}
+```{r, echo = FALSE, out.width = "85%", fig.align = "center", fig.cap = "Figure 1. The ASSET workflow (from the review)."}
 knitr::include_graphics("asset-workflow.png")
 ```
 
@@ -36,7 +36,7 @@ The guide is organised as follows.
 | 2. The checklist in code | Map each checklist step to its code and helper | Table 4 |
 | 3. The workflow, step by step | Run the 12 steps for game-day CMJ, in order | Sections 2 to 5 |
 | 4. The second outcome | Repeat the workflow for perceived stress | Section 4.6 |
-| 5. Demonstrations | Reproduce the examples of common analysis errors | Figs. 6 and 7, Table 2 |
+| 5. Demonstrations | Reproduce the examples of common analysis errors | Sections 2.5, 3.1 and 4.3 |
 | 6. Applying the workflow to new data | Adapt a script to another dataset | |
 | 7. Fitting the models | Requirements for refitting the shipped models | Section 4.1 |
 | 8. Versions and citation | Package versions and how to cite the package | |
@@ -52,7 +52,7 @@ remotes::install_github("yichien-chiang/asset-workflow")
 ```
 
 This also installs `brms` and the other packages that `assetflow` uses. All
-models in the review are shipped already fitted, so every analysis below runs
+models in the review are shipped already fitted, so every step below runs
 in seconds without a C++ toolchain; a Stan installation is required only to
 refit the models (Section 7).
 
@@ -131,7 +131,7 @@ dat$capacity_c <- (dat$baseline_capacity - 100) / 10
 **Step 1** records the question, the type of task (causal inference), the
 exposure (training load, AU), the outcome (game-day CMJ height, cm) and the
 reason for a Bayesian approach. **Step 2** encodes the causal assumptions as a
-directed acyclic graph (DAG; Fig. 5 of the review). `asset_plot_dag()` colours
+directed acyclic graph (DAG; Section 2.2 of the review). `asset_plot_dag()` colours
 each variable by its causal role, and `asset_adjustment()` returns the
 adjustment set, the variables that block every backdoor path from exposure to
 outcome, together with the variables that must not be adjusted for.
@@ -170,7 +170,7 @@ baseline strength and accounting for team.
 
 **Step 4** models the clustering: athletes are nested in 10 teams, so a random
 intercept for team, `(1 | team_id)`, accounts for the dependence among athletes
-of the same team. **Step 5** writes the generative model (Fig. 8 of the review)
+of the same team. **Step 5** writes the generative model (Section 3.2 of the review)
 and its `brms` formula:
 
 $$
@@ -249,7 +249,8 @@ pp_check(cmj_model, ndraws = 100)
 
 **Step 10** summarises the posterior of the load effect with its median, its 89%
 highest density interval (HDI) and the probability of direction. The data were
-simulated with a true effect of about -1.85 cm per 100 AU.
+simulated with an inverted-U relationship; we fit a straight line for
+demonstration, so this estimate is an average slope over the observed loads.
 
 ```{r}
 asset_summarise(cmj_model, "load_100", unit = "cm per 100 AU")
@@ -271,9 +272,10 @@ interval from minus to plus the smallest worthwhile effect, within which effects
 are practically equivalent to no effect (Sections 4.4 and 4.5). The HDI lying
 entirely outside the ROPE rejects practical equivalence, lying entirely inside
 it accepts practical equivalence, and overlap leaves the verdict undecided.
+The printed percentages are the share of the 89% HDI that lies inside the ROPE.
 Three ROPE widths are compared here to show that the verdict depends on this
-choice (Fig. 10 of the review). In an applied analysis, a single width is set
-from a field-specific smallest worthwhile effect (Table 3) and pre-registered.
+choice. In an applied analysis, a single width is set from a field-specific
+smallest worthwhile effect (Table 3) and pre-registered.
 
 ```{r, fig.width = 10, fig.height = 4}
 cmj_rope <- asset_rope(cmj_model, "load_100", rope = c(1, 2, 3),
@@ -328,7 +330,7 @@ asset_plot_rope(stress_rope)
 ```
 
 As for CMJ, the verdict changes with the ROPE width while the posterior is
-unchanged (Fig. 11 of the review).
+unchanged (Section 4.6 of the review).
 
 ## 5. Demonstrations
 
@@ -339,13 +341,14 @@ can be seen in the example data.
 | Function | Error demonstrated | Checklist step | In the review |
 |---|---|---|---|
 | `asset_demo_adjustment()` | adjusting for a mediator or a collider | 2 | Section 2.5 |
-| `asset_demo_collider()` | analysing starters only (selection on a collider) | 2 | Fig. 6 |
-| `asset_demo_simpson()` | ignoring the clustering (Simpson's paradox) | 4 | Fig. 7 |
+| `asset_demo_collider()` | analysing starters only (selection on a collider) | 2 | Section 2.5 |
+| `asset_demo_simpson()` | ignoring the clustering (Simpson's paradox) | 4 | Section 3.1 |
 | `asset_demo_models()` | omitting the adjustment set or the clustering | 10 | Table 2 (Section 3 above) |
 
 `asset_demo_adjustment()` estimates the load effect with linear models under
-four adjustment choices. Only the adjustment indicated by the DAG (strength and
-team) recovers the simulated effect; adjusting for the mediator removes the
+four adjustment choices. The adjustment indicated by the DAG (strength and
+team) closes the backdoor path and gives a slope of -1.85 cm per 100 AU; also
+adjusting for the mediator removes the
 mediated part of the total effect, and restricting the analysis to starters
 introduces selection bias.
 
@@ -362,7 +365,8 @@ asset_demo_collider()
 ```
 
 `asset_demo_simpson()` shows Simpson's paradox: pooling all athletes gives a
-positive slope, whereas the slope within every team is negative, because teams
+positive slope, whereas the overall slope within teams is negative (eight of
+the ten separate team slopes are negative), because teams
 with stronger athletes both train at higher loads and jump higher.
 
 ```{r, fig.width = 9, fig.height = 4}
@@ -383,11 +387,14 @@ revise it step by step:
    `asset_adjustment()`.
 3. Revise the formula, the priors (in the units of the new outcome) and the
    plausible range in `asset_prior_check()`.
-4. Delete the `file = asset_fit(...)` lines, so that `brm()` fits the new model.
+4. Delete the `file = asset_fit(...)` lines, so that `brm()` fits the new model,
+   and the `asset_demo_models()` call, which only shows the review's example.
 5. Set the ROPE from the smallest worthwhile effect for the new outcome, and
    pre-register it.
 
-All helpers accept any `brmsfit` model.
+The diagnostic, summary and ROPE helpers accept other `brmsfit` models, given
+the name of the coefficient; `asset_prior_check()` needs a model fitted with
+`sample_prior = "only"`.
 
 ## 7. Fitting the models
 
@@ -395,7 +402,7 @@ Refitting a model requires Stan and a C++ toolchain: on Windows,
 [Rtools](https://cran.r-project.org/bin/windows/Rtools/) for the installed R
 version; on macOS, the Xcode command line tools. The scripts use the `rstan`
 backend, which is installed with `brms`. The `cmdstanr` backend
-(<https://mc-stan.org/cmdstanr/>) samples faster and is selected with
+(<https://mc-stan.org/cmdstanr/>) is an alternative once CmdStan is installed, and is selected with
 `backend = "cmdstanr"`. Where a toolchain cannot be installed, the `rstanarm`
 package fits many common models from precompiled code, with a different prior
 interface from `brms`.

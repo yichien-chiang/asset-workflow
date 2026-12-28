@@ -125,7 +125,7 @@ print.asset_rope <- function(x, ...) {
 #'
 #' Checklist Step 11. One panel per ROPE: the posterior distribution with its
 #' median and HDI, the ROPE as a shaded band and the verdict as the subtitle,
-#' as in the review's Figs. 10 and 11.
+#' as in the review's HDI + ROPE figures (Sections 4.4 and 4.6).
 #'
 #' @param rope_result The output of [asset_rope()].
 #' @return A patchwork (ggplot) object.

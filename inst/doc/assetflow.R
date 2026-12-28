@@ -2,21 +2,17 @@
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
                       fig.height = 4.5, dpi = 96)
 
-
-## ----echo = FALSE, out.width = "85%", fig.align = "center", fig.cap = "Figure 1. The ASSET workflow (Fig. 4 of the review)."----
+## ----echo = FALSE, out.width = "85%", fig.align = "center", fig.cap = "Figure 1. The ASSET workflow (from the review)."----
 knitr::include_graphics("asset-workflow.png")
-
 
 ## ----eval = FALSE-------------------------------------------------------------
 # install.packages("remotes")
 # remotes::install_github("yichien-chiang/asset-workflow")
 
-
 ## ----eval = FALSE-------------------------------------------------------------
 # library(assetflow)
 # asset_script("cmj")    # game-day countermovement jump (Sections 2 to 4)
 # asset_script("stress") # game-day perceived stress (Section 4.6)
-
 
 ## ----message = FALSE----------------------------------------------------------
 library(assetflow)
@@ -26,18 +22,15 @@ library(ggdag)
 dat <- football_load
 head(dat)
 
-
 ## ----fig.height = 6-----------------------------------------------------------
 asset_explore(dat, outcome = "game_day_cmj", exposure = "training_load",
               cluster = "team_id")
-
 
 ## -----------------------------------------------------------------------------
 dat$team_id    <- factor(dat$team_id)     # team as a grouping factor
 dat$load_100   <- dat$training_load / 100 # training load per 100 AU
 # baseline strength per 10 kg, centred at 100 kg
 dat$capacity_c <- (dat$baseline_capacity - 100) / 10
-
 
 ## -----------------------------------------------------------------------------
 dag <- dagify(
@@ -58,10 +51,8 @@ asset_plot_dag(dag, roles = c(Team = "Random effect"),
                labels = c(Metabolic = "Metabolic\nresponse"))
 asset_adjustment(dag)
 
-
 ## -----------------------------------------------------------------------------
 cmj_formula <- bf(game_day_cmj ~ 1 + load_100 + capacity_c + (1 | team_id))
-
 
 ## -----------------------------------------------------------------------------
 cmj_priors <- c(
@@ -79,7 +70,6 @@ cmj_prior <- brm(
 )
 asset_prior_check(cmj_prior, plausible = c(0, 80))
 
-
 ## -----------------------------------------------------------------------------
 cmj_model <- brm(
   cmj_formula, data = dat, prior = cmj_priors, family = gaussian(),
@@ -89,25 +79,20 @@ cmj_model <- brm(
 )
 asset_check_fit(cmj_model)
 
-
 ## -----------------------------------------------------------------------------
 pp_check(cmj_model, ndraws = 100)
-
 
 ## -----------------------------------------------------------------------------
 asset_summarise(cmj_model, "load_100", unit = "cm per 100 AU")
 
-
 ## -----------------------------------------------------------------------------
 asset_demo_models()
-
 
 ## ----fig.width = 10, fig.height = 4-------------------------------------------
 cmj_rope <- asset_rope(cmj_model, "load_100", rope = c(1, 2, 3),
                        rope_unit = "cm", unit = "cm per 100 AU")
 cmj_rope
 asset_plot_rope(cmj_rope)
-
 
 ## -----------------------------------------------------------------------------
 stress_formula <- bf(arss_stress ~ 1 + load_100 + capacity_c + (1 | team_id))
@@ -125,7 +110,6 @@ stress_prior <- brm(
 )
 asset_prior_check(stress_prior, plausible = c(0, 6))
 
-
 ## ----fig.width = 10, fig.height = 4-------------------------------------------
 stress_model <- brm(
   stress_formula, data = dat, prior = stress_priors, family = gaussian(),
@@ -138,14 +122,11 @@ stress_rope <- asset_rope(stress_model, "load_100", rope = c(0.1, 0.3, 0.5),
                           unit = "stress units per 100 AU")
 asset_plot_rope(stress_rope)
 
-
 ## -----------------------------------------------------------------------------
 asset_demo_adjustment()
 
-
 ## -----------------------------------------------------------------------------
 asset_demo_collider()
-
 
 ## ----fig.width = 9, fig.height = 4--------------------------------------------
 asset_demo_simpson()

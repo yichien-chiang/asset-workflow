@@ -9,9 +9,10 @@ prepare_football <- function(data = assetflow::football_load) {
 
 #' Demo: Simpson's paradox in clustered data
 #'
-#' Reproduces the review's Fig. 7. The same data give a positive load effect
-#' when team membership is ignored (complete pooling) and a negative effect
-#' within every team, because stronger teams both train more and jump higher.
+#' Reproduces the review's Simpson's paradox figure (Section 3.1). The same data give a positive load effect
+#' when team membership is ignored (complete pooling) and a negative overall
+#' effect within teams, because stronger teams both train more and jump higher.
+#' Fitted separately, eight of the ten team slopes are negative.
 #' Relates to checklist Step 4 (Model the clustering).
 #'
 #' @param data The football data; defaults to [football_load].
@@ -56,7 +57,8 @@ asset_demo_simpson <- function(data = assetflow::football_load) {
 #' 3. random intercept + strength (also closes the backdoor path
 #'    Load <- Strength -> Performance; the main model);
 #' 4. random intercept + strength + team-mean load (the within-between, or
-#'    Mundlak, decomposition, which also removes between-team confounding).
+#'    Mundlak, decomposition, which separates within-team from between-team
+#'    variation in load).
 #'
 #' @param refit If `FALSE` (default), load the shipped fits (instant). If
 #'   `TRUE`, fit all four models (several minutes; needs a working Stan
@@ -89,7 +91,7 @@ asset_demo_models <- function(refit = FALSE, data = assetflow::football_load) {
          game_day_cmj ~ 1 + load_100 + capacity_c + (1 | team_id),
          c(p_int, p_load, p_cap, p_sd, p_sigma)),
     list("cmj_mundlak", "4. Random intercept + strength + team-mean load (Mundlak)",
-         "Statistical dependence; confounding by strength; between-team confounding",
+         "Statistical dependence; confounding by strength; within- and between-team load separated",
          game_day_cmj ~ 1 + load_100 + capacity_c + team_mean_load + (1 | team_id),
          c(p_int, p_load, p_cap, p_tm, p_sd, p_sigma))
   )
@@ -142,7 +144,7 @@ asset_demo_adjustment <- function(data = assetflow::football_load) {
 
 #' Demo: a collider flips the sign within one team
 #'
-#' Reproduces the review's Fig. 6. Within one team, the relationship between
+#' Reproduces the review's selection bias figure (Section 2.5). Within one team, the relationship between
 #' training load and game-day CMJ among all athletes is compared with the
 #' relationship among starters only. Selection into the starting team depends
 #' on both load and performance (a collider), so analysing starters only

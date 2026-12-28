@@ -15,7 +15,7 @@ A patchwork (ggplot) object.
 \description{
 Checklist Step 11. One panel per ROPE: the posterior distribution with its
 median and HDI, the ROPE as a shaded band and the verdict as the subtitle,
-as in the review's Figs. 10 and 11.
+as in the review's HDI + ROPE figures (Sections 4.4 and 4.6).
 }
 \examples{
 fit <- readRDS(paste0(asset_fit("cmj_model"), ".rds"))

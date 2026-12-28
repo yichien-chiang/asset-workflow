@@ -15,7 +15,7 @@ asset_demo_collider(team = 5, data = assetflow::football_load)
 A ggplot object; the two standardised slopes are printed.
 }
 \description{
-Reproduces the review's Fig. 6. Within one team, the relationship between
+Reproduces the review's selection bias figure (Section 2.5). Within one team, the relationship between
 training load and game-day CMJ among all athletes is compared with the
 relationship among starters only. Selection into the starting team depends
 on both load and performance (a collider), so analysing starters only

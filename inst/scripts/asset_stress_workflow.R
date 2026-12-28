@@ -175,7 +175,7 @@ asset_summarise(stress_model, "load_100", unit = "stress units per 100 AU")
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-# STEP 11. Decide with HDI + ROPE (Section 4.6; Fig. 11)
+# STEP 11. Decide with HDI + ROPE (Section 4.6)
 # ------------------------------------------------------------------------------
 # Three ROPE widths on the 0 to 6 stress scale. In an applied analysis, set one
 # width from the smallest worthwhile effect for perceived stress and

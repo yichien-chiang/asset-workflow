@@ -44,7 +44,7 @@ vignette("assetflow") # the guide: installation, the 12 steps and the demonstrat
 | The 12 steps for perceived stress (Section 4.6) | `asset_script("stress")` |
 | The simulated dataset | `football_load` (`?football_load`) |
 | Helpers by checklist step | before Step 1 `asset_explore()`; Step 2 `asset_plot_dag()`, `asset_adjustment()`; Step 6 `asset_prior_check()`; Step 8 `asset_fit()`, `asset_check_fit()`; Step 10 `asset_summarise()`; Step 11 `asset_rope()`, `asset_plot_rope()` |
-| Demonstrations of common analysis errors | `asset_demo_adjustment()` (Section 2.5), `asset_demo_collider()` (Fig. 6), `asset_demo_simpson()` (Fig. 7), `asset_demo_models()` (Table 2) |
+| Demonstrations of common analysis errors | `asset_demo_adjustment()` (Section 2.5), `asset_demo_collider()` (Section 2.5), `asset_demo_simpson()` (Section 3.1), `asset_demo_models()` (Table 2) |
 
 ## Fitting the models
 

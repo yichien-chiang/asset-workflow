@@ -61,7 +61,7 @@ dat$capacity_c <- (dat$baseline_capacity - 100) / 10 # strength per 10 kg, centr
 #            for the decision rule in Step 11.
 
 # ------------------------------------------------------------------------------
-# STEP 2. Draw the DAG (Sections 2.2, 2.4 and 2.5; Fig. 5)
+# STEP 2. Draw the DAG (Sections 2.2, 2.4 and 2.5)
 # ------------------------------------------------------------------------------
 # Each line "A ~ B + C" states that A is caused by B and C.
 dag <- dagify(
@@ -93,7 +93,7 @@ asset_adjustment(dag)
 # (a collider). Team enters the model as clustering (Step 4).
 # Related demonstrations (see vignette("assetflow")):
 # asset_demo_adjustment() # load effect under correct and incorrect adjustment
-# asset_demo_collider()   # selecting starters reverses the slope (Fig. 6)
+# asset_demo_collider()   # selecting starters reverses the slope (Section 2.5)
 
 # ==============================================================================
 # STATE
@@ -118,10 +118,10 @@ asset_adjustment(dag)
 # independent. A random intercept for team, (1 | team_id), models this.
 table(dat$team_id)
 # Related demonstration:
-# asset_demo_simpson() # ignoring teams reverses the sign of the slope (Fig. 7)
+# asset_demo_simpson() # ignoring teams reverses the sign of the slope (Section 3.1)
 
 # ------------------------------------------------------------------------------
-# STEP 5. Write the generative model (Section 3.2; Fig. 8)
+# STEP 5. Write the generative model (Section 3.2)
 # ------------------------------------------------------------------------------
 #   Y_i     ~ Normal(mu_i, sigma)                         CMJ of athlete i
 #   mu_i    = alpha_team[i] + beta_X * X_i + beta_C * C_i
@@ -154,7 +154,7 @@ cmj_prior <- brm(
 asset_prior_check(cmj_prior, plausible = c(0, 80))
 
 # ------------------------------------------------------------------------------
-# STEP 7. Plan the sample size (Section 3.4; Fig. 9)
+# STEP 7. Plan the sample size (Section 3.4)
 # ------------------------------------------------------------------------------
 # For a new study: set the target precision from the smallest worthwhile
 # effect, simulate datasets from the generative model across a range of sample
@@ -193,7 +193,9 @@ pp_check(cmj_model, ndraws = 100)
 # Posterior median, 89% highest density interval (HDI) and probability of
 # direction of the load effect.
 asset_summarise(cmj_model, "load_100", unit = "cm per 100 AU")
-# The data were simulated with a true effect of about -1.85 cm per 100 AU.
+# The data were simulated with an inverted-U relationship; we fit a straight
+# line for demonstration, so this estimate is an average slope over the
+# observed loads.
 
 # Sensitivity analysis (Section 4.3; Table 2): the same estimand under four
 # modelling decisions, from complete pooling to the within-between (Mundlak)
@@ -205,7 +207,7 @@ asset_demo_models()
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-# STEP 11. Decide with HDI + ROPE (Sections 4.4 and 4.5; Fig. 10)
+# STEP 11. Decide with HDI + ROPE (Sections 4.4 and 4.5)
 # ------------------------------------------------------------------------------
 # The region of practical equivalence (ROPE) spans minus to plus the smallest
 # worthwhile effect: values inside it are practically equivalent to no effect.

@@ -1,3 +1,20 @@
+# assetflow 0.1.1
+
+Documentation corrections. The data, the fitted models and all estimates are
+unchanged.
+
+* The guide, the dataset help and the CMJ script now state that the simulated
+  relationship between load and CMJ height is an inverted U, and that the linear
+  models summarise it as an average slope.
+* The Simpson's paradox demonstration now says that eight of the ten separate
+  team slopes are negative.
+* The within-between model is described as separating within-team from
+  between-team variation in load.
+* The guide states what the printed ROPE percentages are and which models the
+  helpers accept.
+* The workflow figure matches the review, and references to the review use
+  section numbers.
+
 # assetflow 0.1.0
 
 First release, accompanying the review "Rethinking Statistics in
